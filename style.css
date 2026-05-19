@@ -10,7 +10,7 @@ html,body{
 }
 
 :root{
-    --bg-color: #000000;
+    --bg-color: #273244;
     --primary-text-color: #f4f4f4;
     --bg-button: #3B82F6;
     --btn-button-hover: #2563EB;
@@ -34,7 +34,7 @@ html,body{
 }
 .main{
     height: 100%;
-    background-color: rgb(13, 31, 46);
+    background-color: var(--bg-color);
     display: flex;
     flex-direction: column;
 
@@ -53,10 +53,12 @@ nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--bg-color) ;
 }
 
 nav button{
     background-color: var(--bg-button);
+    color: var(--primary-text-color);
     border: 1px solid rgba(255, 255, 255, 0.06);
     cursor: pointer;
     transition: all;
@@ -87,10 +89,16 @@ nav button:hover{
     flex-grow: 1;
     border: 1px solid rgba(255, 255, 255, 0.05) ;
     border-radius: var(--padding-m) var(--padding-m);
-    transition: all 0.3s ease;
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
     cursor: pointer;
     gap: 30px;
 }
+
+section .task-column.hover-over{
+    border: 2px dashed var(--primary-text-color);
+    scale: 1.02;
+}
+
 
 
 .heading{
