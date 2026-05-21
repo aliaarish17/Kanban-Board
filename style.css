@@ -150,4 +150,67 @@ section .task-column.hover-over{
 } 
 
 
+.modal{
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+
+} 
+
+.modal #bg{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background-color: rgba(61, 61, 61, 0.404);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active{
+    display: flex;
+}
+
+.modal .center{
+ background-color: rgba(15, 23, 42, 0.75);
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+ padding: var(--padding-xl) var(--padding-xl);
+ border-radius: var(--border-radius-m);
+ z-index: 10;
+
+}
+
+input , textarea{
+    background-color: #1F2937;
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    padding: var(--padding-l);
+    border-radius: var(--border-radius-s);
+}
+
+.add-task-btn{
+    align-self: center;
+    padding: var(--padding-l);
+    border-radius: var(--border-radius-m);
+    background-color: #3B82F6;
+    color: var(--primary-text-color);
+    transition: all 0.7s ease;
+    cursor: pointer;
+    width: 100%;
+    border: 1px solid transparent;
+    outline: none;
+}
+
+.add-task-btn:hover{
+    background-color: var(--btn-button-hover);
+    border: 1px solid rgb(243, 242, 245);
+}
 
