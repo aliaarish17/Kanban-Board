@@ -1,3 +1,4 @@
+let taskData = {} // for local storage
 const todo = document.querySelector('#todo')
 const progress = document.querySelector('#progress')
 const done = document.querySelector("#completed")
@@ -5,11 +6,11 @@ let dragElement = null;
 const columns = [todo, progress, done];
 
 
+
 const tasks = document.querySelectorAll('.task')
 
 tasks.forEach(task => {
     task.addEventListener("drag", (e)=>{
-        
         dragElement=task;
     })
 })
@@ -85,6 +86,8 @@ addTask.addEventListener("click", ()=>{
     <button>Delete</button>`
     todo.appendChild(div);
 
+    
+
     div.addEventListener("drag",(e)=>{
         dragElement= div;
     })
@@ -92,12 +95,20 @@ addTask.addEventListener("click", ()=>{
     columns.forEach(col=>{
                 const tasks= col.querySelectorAll(".task");
                 const count = col.querySelector(".right")
+                taskData[col.id] = Array.from(tasks).map(t=>{
+                    return{
+                        title: t.querySelector("h2").innerText,
+                        desc: t.querySelector("p").innerText
+                    }
+                })
 
+                localStorage.setItem("tasks", JSON.stringify(taskData));
+
+                // const todoTasks = todo.querySelectorAll(".task");
                 count.innerText = tasks.length;
             })
 
 
     modal.classList.remove("active");
 })
-
 
